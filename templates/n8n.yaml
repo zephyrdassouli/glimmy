@@ -1,0 +1,37 @@
+name: "n8n"
+description: "Workflow automation tool for connecting apps and services"
+version: "1.0.0"
+category: "Automation"
+author: "Glimmy Team"
+tags: ["automation", "workflow", "integration", "api"]
+icon: ""
+
+container:
+  image: "n8nio/n8n"
+  tag: "latest"
+
+ports:
+  - host: 5678
+    container: 5678
+    protocol: "tcp"
+
+volumes:
+  - host: "./n8n/data"
+    container: "/home/node/.n8n"
+    readonly: false
+
+environment:
+  N8N_BASIC_AUTH_ACTIVE: "true"
+  N8N_BASIC_AUTH_USER: "admin"
+  N8N_BASIC_AUTH_PASSWORD: "changeme"
+  N8N_SECURE_COOKIE: "false"
+  # Uncomment and set these if you want to access n8n externally:
+  # N8N_EDITOR_BASE_URL: "http://your-server:5678"
+  # N8N_WEBHOOK_TUNNEL_URL: "http://your-server:5678"
+
+health_check:
+  command: ["curl", "-f", "http://localhost:5678/healthz"]
+  interval: "30s"
+  timeout: "3s"
+  retries: 3
+  start_period: "30s"

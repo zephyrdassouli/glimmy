@@ -1,0 +1,34 @@
+name: "wordpress-db"
+description: "MySQL database for WordPress"
+version: "1.0.0"
+category: "Database"
+author: "Glimmy Team"
+tags: ["database", "mysql", "wordpress"]
+icon: ""
+
+container:
+  image: "mariadb"
+  tag: "latest"
+
+ports:
+  - host: 3307
+    container: 3306
+    protocol: "tcp"
+
+volumes:
+  - host: "./wordpress/db"
+    container: "/var/lib/mysql"
+    readonly: false
+
+environment:
+  MYSQL_ROOT_PASSWORD: "rootchangeme"
+  MYSQL_DATABASE: "wordpress"
+  MYSQL_USER: "wordpress"
+  MYSQL_PASSWORD: "changeme"
+
+health_check:
+  command: ["mysqladmin", "ping", "-h", "localhost"]
+  interval: "30s"
+  timeout: "10s"
+  retries: 5
+  start_period: "30s"

@@ -1,0 +1,34 @@
+name: "nextcloud-db"
+description: "MySQL database for Nextcloud"
+version: "1.0.0"
+category: "Database"
+author: "Glimmy Team"
+tags: ["database", "mysql", "nextcloud"]
+icon: ""
+
+container:
+  image: "mariadb"
+  tag: "latest"
+
+ports:
+  - host: 3306
+    container: 3306
+    protocol: "tcp"
+
+volumes:
+  - host: "./nextcloud/db"
+    container: "/var/lib/mysql"
+    readonly: false
+
+environment:
+  MYSQL_ROOT_PASSWORD: "rootchangeme"
+  MYSQL_DATABASE: "nextcloud"
+  MYSQL_USER: "nextcloud"
+  MYSQL_PASSWORD: "changeme"
+
+health_check:
+  command: ["mysqladmin", "ping", "-h", "localhost"]
+  interval: "30s"
+  timeout: "10s"
+  retries: 5
+  start_period: "30s"

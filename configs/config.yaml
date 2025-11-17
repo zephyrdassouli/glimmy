@@ -1,0 +1,15 @@
+# Glimmy Configuration <3
+
+# Container runtime settings
+container:
+  runtime: "nerdctl"  # Only nerdctl currently supported T_T
+
+# Service templates
+services:
+  templates_dir: "./templates"
+
+# Storage settings
+storage:
+  data_dir: "./data"
+  logs_dir: "./logs"
+  backup_dir: "./backups"

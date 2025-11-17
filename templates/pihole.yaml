@@ -1,0 +1,44 @@
+name: "pihole"
+description: "Network-wide ad blocking and DNS sinkhole"
+version: "1.0.0"
+category: "Network"
+author: "Glimmy Team"
+tags: ["dns", "ad-blocker", "network", "security"]
+icon: ""
+
+container:
+  image: "pihole/pihole"
+  tag: "latest"
+
+ports:
+  - host: 53
+    container: 53
+    protocol: "tcp"
+  - host: 53
+    container: 53
+    protocol: "udp"
+  - host: 8081
+    container: 80
+    protocol: "tcp"
+
+volumes:
+  - host: "./pihole/etc"
+    container: "/etc/pihole"
+    readonly: false
+  - host: "./pihole/dnsmasq.d"
+    container: "/etc/dnsmasq.d"
+    readonly: false
+
+environment:
+  TZ: "America/New_York"
+  WEBPASSWORD: "changeme"
+  SERVERIP: "192.168.1.100"
+  DNS1: "1.1.1.1"
+  DNS2: "8.8.8.8"
+
+health_check:
+  command: ["curl", "-f", "http://localhost/admin/"]
+  interval: "30s"
+  timeout: "3s"
+  retries: 3
+  start_period: "60s"

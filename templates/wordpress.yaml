@@ -1,0 +1,39 @@
+name: "wordpress"
+description: "Popular content management system for websites and blogs"
+version: "1.0.0"
+category: "CMS"
+author: "Glimmy Team"
+tags: ["cms", "blog", "website", "content"]
+icon: ""
+
+container:
+  image: "wordpress"
+  tag: "latest"
+
+ports:
+  - host: 8081
+    container: 80
+    protocol: "tcp"
+
+volumes:
+  - host: "./wordpress/html"
+    container: "/var/www/html"
+    readonly: false
+
+environment:
+  WORDPRESS_DB_HOST: "glimmy-wordpress-db"
+  WORDPRESS_DB_NAME: "wordpress"
+  WORDPRESS_DB_USER: "wordpress"
+  WORDPRESS_DB_PASSWORD: "changeme"
+  WORDPRESS_TABLE_PREFIX: "wp_"
+  WORDPRESS_DEBUG: "0"
+
+depends_on:
+  - "wordpress-db"
+
+health_check:
+  command: ["curl", "-f", "http://localhost/wp-admin/install.php"]
+  interval: "30s"
+  timeout: "5s"
+  retries: 3
+  start_period: "60s"

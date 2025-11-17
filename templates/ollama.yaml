@@ -1,0 +1,30 @@
+name: "ollama"
+description: "Ollama LLM server providing a local models API"
+version: "1.0.0"
+category: "AI"
+author: "Glimmy Team"
+tags: ["llm", "ai", "models", "inference"]
+icon: "󰚩"
+
+container:
+  image: "ollama/ollama"
+  tag: "latest"
+
+ports:
+  - host: 11434
+    container: 11434
+    protocol: "tcp"
+
+volumes:
+  - host: "./ollama/data"
+    container: "/root/.ollama"
+    readonly: false
+
+environment: {}
+
+health_check:
+  command: ["curl", "-f", "http://localhost:11434/api/version"]
+  interval: "30s"
+  timeout: "3s"
+  retries: 5
+  start_period: "30s"
